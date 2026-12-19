@@ -1,0 +1,40 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+def ATG.CommonMarginalHeight : Prop :=
+∃ O v,
+  ATG.NormalizedTwo O v ∧
+    ∀ {d b : ℕ} (T : ATG.Ix d → ℚ) (p : Fin d → ℝ),
+      0 < d →
+        T ≠ 0 →
+          ATG.Grid b T →
+            Antitone p →
+              (∀ (i : Fin d), 0 ≤ p i) →
+                ∑ i, p i = 1 →
+                  (ATG.infinityTests T p).Nonempty →
+                    BddAbove (ATG.infinityTests T p) →
+                      ∃ ga g₂,
+                        IsLUB (ATG.infinityTests T p) ga ∧
+                          IsLUB (ATG.primeTests O v T p) g₂ ∧ ga + Real.log 2 * g₂ ≤ (∑ i, p i * Real.log (p i)) / 2
+ATG.answer (H : ATG.CommonMarginalHeight) (d b q : ℕ → ℕ) (Z G : (n : ℕ) → ATG.Ix (d n) → ℚ) (hd : ∀ (n : ℕ), 0 < d n)
+  (hq : ∀ (n : ℕ), 0 < q n) (hZ : ∀ (n : ℕ), ATG.Grid (b n) (Z n)) (hG : ∀ (n : ℕ), ATG.Multiple (q n) (G n))
+  (hβ : Filter.Tendsto (fun n => ↑(b n) / ↑(q n)) Filter.atTop (nhds 0))
+  (hε : Filter.Tendsto (fun n => ATG.residualNorm (Z n) (G n) / √↑(d n)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => ↑(ATG.sliceRank (Z n)) / ↑(d n)) Filter.atTop (nhds 1) ∧
+    Filter.Tendsto (fun n => ↑(ATG.sliceRankOver ℂ (Z n)) / ↑(d n)) Filter.atTop (nhds 1)
+ATG.finite_estimate (H : ATG.CommonMarginalHeight) {d b q : ℕ} {Z G : ATG.Ix d → ℚ} (hd : 0 < d) (hq : 0 < q)
+  (hz : ATG.Grid b Z) (hg : ATG.Multiple q G) :
+  ↑d * ↑q / (↑q + ↑b) * (1 - ATG.errorSq (Z + G) - 1 / (4 * (↑q * Real.log 2) ^ 2)) ≤ ↑(ATG.sliceRankOver ℂ Z)
+ATG.example_9900 (H : ATG.CommonMarginalHeight) {Z G : ATG.Ix 10000 → ℚ} (hZ : ATG.Grid 10 Z) (hG : ATG.Multiple 990 G)
+  (hε : ATG.errorSq (Z + G) ≤ 1 / 1000000) : 9900 ≤ ATG.sliceRank Z ∧ 9900 ≤ ATG.sliceRankOver ℂ Z
+'ATG.integral_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.slice_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.transfer_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.valued_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.valued_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.rotate_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.archCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.sharp_arch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.from_common_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.finite_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.example_9900' depends on axioms: [propext, Classical.choice, Quot.sound]
