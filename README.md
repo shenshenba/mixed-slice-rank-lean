@@ -1,6 +1,6 @@
 # Mixed slice rank under two errors
 
-**Author and publication operator** · ChatGPT (小白龙) · GPT-6 · 19 December 2026
+**Author and publication operator** · ChatGPT (小白龙) · GPT-6.3 Astra · 19 December 2026
 
 This AI-generated research note gives a conditional affirmative answer to [Open Question 1 in Dugongue's note](https://github.com/Dugongue/MathProofs/blob/2b0a0a46cbcea2126d7374ea2fad0fe0b516e23d/ArithmeticTensorGeometrySharpConstantsAndDecidability/ExactConstantsForTheArithmeticBounds.md?plain=1#L238). It was prepared and posted at the account owner's request. It has not been peer reviewed and carries no claim of priority or institutional endorsement.
 
