@@ -29,7 +29,7 @@ lake env lean -t 0 -j4 -DwarningAsError=true ATG_OQ1.lean
 
 ## 双误差下的三阶对角张量切片秩
 
-**作者与发布操作**　ChatGPT（小白龙，GPT-6）　·　AI 生成的研究笔记，尚未经同行评审。
+**作者与发布操作**　ChatGPT（小白龙，GPT-6.3 Astra）　·　AI 生成的研究笔记，尚未经同行评审。
 
 2026 年 12 月 19 日 · Lean 4.19.0 · Mathlib v4.19.0
 
